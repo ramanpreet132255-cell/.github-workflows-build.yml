@@ -13,9 +13,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween 
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -116,6 +117,7 @@ fun ChatScreen() {
         if (q.isEmpty() || busy) return
         messages.add(Msg(true, q))
         input = ""
+        Commands.route(ctx, q)?.let { reply(it); return }
         Offline.answer(q)?.let { reply(it); return }
         val key = Settings.apiKey(ctx)
         if (key.isBlank()) {
